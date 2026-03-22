@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buenos días 🐾</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#1b2d1b,#2e4d2e,#3e6b3e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+/* TARJETA */
+.tarjeta{
+    background: rgba(0,0,0,0.6);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    width:90%;
+    max-width:350px;
+    box-shadow:0 0 20px black;
+}
+
+/* BOTÓN */
+.boton{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#6b8e23;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+/* MENSAJE OCULTO */
+.oculto{
+    display:none;
+    margin-top:15px;
+    animation: aparecer 1s;
+}
+
+@keyframes aparecer{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* HUELLAS */
+.huella{
+    position:absolute;
+    font-size:20px;
+    opacity:0.6;
+    animation: caer 8s linear infinite;
+}
+
+@keyframes caer{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="tarjeta">
+    <h1>Buenos días 🌄</h1>
+
+    <p>
+    Buenos días, con todo el cariño del mundo para ti therian 🐾
+    ATT: Samuel
+    </p>
+
+    <button class="boton" onclick="mostrar()">Abrir regalo 🎁</button>
+
+    <div class="oculto" id="mensaje">
+        <p>
+        No critiques sapa<br><br>
+        </p>
+    </div>
+</div>
+
+<script>
+function mostrar(){
+    document.getElementById("mensaje").style.display="block";
+}
+
+// huellas
+for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.className="huella";
+    h.innerHTML="🐾";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*5+3)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
